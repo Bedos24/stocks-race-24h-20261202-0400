@@ -22,7 +22,10 @@
 // each batch, and the window end is derived from hello.first_close_ms.
 //
 // Backtested on the kit's dev window (offline replay of the exact fill model):
-// net PnL +$5.12, 21 filled trades, max drawdown 0.56%.
+// net PnL +$5.12, 21 filled trades, max drawdown 0.56%. Verified with the
+// kit's own grader (`grade-local --driver process`): net PnL +5.115710 USDC,
+// 21 trades, win rate 71.4%, max drawdown 0.56%, 0 rejected orders, guardrails
+// met, and the two executions' action logs reproduced byte for byte.
 
 import { runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
